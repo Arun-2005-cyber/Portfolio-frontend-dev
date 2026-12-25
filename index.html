@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AP | Arunprakash S | Frontend Developer</title>
+    <meta name="description" content="Frontend developer building responsive, accessible and scalable React applications with Redux, Node.js and Django." />
+    <meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16120F" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AP | Arunprakash S | Frontend Developer" />
+    <meta property="og:description" content="Responsive, accessible and scalable React applications." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      /* Set the theme before first paint so there is no light/dark flash */
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-bs-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      /* Boot loader: visible instantly, replaced when React mounts */
+      html { background: #f6f3ee; }
+      html[data-bs-theme='dark'] { background: #16120f; }
+      .boot { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 14px; font: 500 15px/1.4 system-ui, sans-serif; color: #5b534c; }
+      html[data-bs-theme='dark'] .boot { color: #b8ada2; }
+      .boot-spin { width: 38px; height: 38px; border-radius: 50%; border: 3px solid rgba(180, 71, 42, 0.25); border-top-color: #b4472a; animation: boot-rot 0.8s linear infinite; }
+      @keyframes boot-rot { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .boot-spin { animation-duration: 2.4s; } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot" role="status" aria-live="polite"><div class="boot-spin"></div><span>Loading portfolio...</span></div>
+    </div>
+    <noscript>
+      <p style="padding:2rem;font-family:system-ui,sans-serif">This portfolio needs JavaScript. You can still reach Arunprakash at arunprakashsekar2005@gmail.com.</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
