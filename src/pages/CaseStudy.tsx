@@ -6,7 +6,7 @@ import { Icon } from '../components/Icon';
 import MiniApp from '../components/MiniApp';
 import { usePageEffects, useScrollSpy } from '../lib/hooks';
 import { Parallax, Reveal, SlideIn, TypeIn } from '../lib/motion';
-import { ApproachSection, LearnedSection, ProblemSection } from './case/Sections';
+import { ApproachSection, LearnedSection, ProblemFacedSection, ProblemSection } from './case/Sections';
 import Playground from './case/Playground';
 import WcagSection from './case/Wcag';
 
@@ -15,9 +15,10 @@ type Sec = { id: string; toc: string; eyebrow: string; title: string; body: Reac
 const SECTIONS: Sec[] = [
   { id: 'cs-problem', toc: 'Problem', eyebrow: '01 · Problem', title: 'One fixed presentation doesn’t fit every reader', body: <ProblemSection /> },
   { id: 'cs-approach', toc: 'How I achieved it', eyebrow: '02 · Approach', title: 'How I achieved it', body: <ApproachSection /> },
-  { id: 'cs-learn', toc: 'What I learned', eyebrow: '03 · Takeaways', title: 'What I learned', body: <LearnedSection /> },
-  { id: 'cs-play', toc: 'Playground', eyebrow: '04 · Playground', title: 'Try the Accessibility Features', intro: 'These controls change only the sample article, not the rest of this page. They work with a keyboard too: Tab to a group, arrow keys to change the option.', body: <Playground /> },
-  { id: 'cs-wcag', toc: 'WCAG', eyebrow: '05 · WCAG', title: 'WCAG principles considered during implementation', body: <WcagSection /> },
+  { id: 'cs-problem-faced', toc: 'Problem I faced during development', eyebrow: '03 · Problem I faced', title: 'Problem I faced during development', body: <ProblemFacedSection /> },
+  { id: 'cs-learn', toc: 'What I learned', eyebrow: '04 · Takeaways', title: 'What I learned', body: <LearnedSection /> },
+  { id: 'cs-play', toc: 'Playground', eyebrow: '05 · Playground', title: 'Try the Accessibility Features', intro: 'These controls change only the sample article, not the rest of this page. They work with a keyboard too: Tab to a group, arrow keys to change the option.', body: <Playground /> },
+  { id: 'cs-wcag', toc: 'WCAG', eyebrow: '06 · WCAG', title: 'WCAG principles considered during implementation', body: <WcagSection /> },
 ];
 const IDS = SECTIONS.map((s) => s.id);
 
