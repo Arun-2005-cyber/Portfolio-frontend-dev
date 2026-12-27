@@ -6,9 +6,7 @@ import { Icon } from '../components/Icon';
 import MiniApp from '../components/MiniApp';
 import { usePageEffects, useScrollSpy } from '../lib/hooks';
 import { Parallax, Reveal, SlideIn, TypeIn } from '../lib/motion';
-import { ApproachSection, BeforeAfterSection, ChallengesSection, LearnedSection, ProblemSection, RequirementsSection, ResultsSection, TestingSection } from './case/Sections';
-import { ComponentsSection, KeyboardSection, ScreenReaderSection } from './case/Demos';
-import FeatureDemos from './case/FeatureDemos';
+import { ApproachSection, LearnedSection, ProblemSection } from './case/Sections';
 import Playground from './case/Playground';
 import WcagSection from './case/Wcag';
 
@@ -16,19 +14,10 @@ type Sec = { id: string; toc: string; eyebrow: string; title: string; body: Reac
 
 const SECTIONS: Sec[] = [
   { id: 'cs-problem', toc: 'Problem', eyebrow: '01 · Problem', title: 'One fixed presentation doesn’t fit every reader', body: <ProblemSection /> },
-  { id: 'cs-req', toc: 'Requirements', eyebrow: '02 · Accessibility requirements', title: 'What the interface needed to do', body: <RequirementsSection /> },
-  { id: 'cs-features', toc: 'Features', eyebrow: '03 · Features implemented', title: 'Accessibility features, one at a time', intro: 'Each feature below has a small live demo. Use the buttons to compare each one with and without the feature. Screen-reader support and keyboard access have their own sections after this.', body: <FeatureDemos /> },
-  { id: 'cs-approach', toc: 'Technical approach', eyebrow: '04 · Technical approach', title: 'One preferences object, applied at the root', body: <ApproachSection /> },
-  { id: 'cs-kb', toc: 'Keyboard', eyebrow: '05 · Keyboard accessibility', title: 'Everything reachable, everything visible', body: <KeyboardSection /> },
-  { id: 'cs-sr', toc: 'Screen readers', eyebrow: '06 · Screen-reader accessibility', title: 'Improving screen-reader accessibility', body: <ScreenReaderSection /> },
-  { id: 'cs-cmp', toc: 'Components', eyebrow: '07 · Accessible components', title: 'Common components and what each one needs', body: <ComponentsSection /> },
-  { id: 'cs-wcag', toc: 'WCAG', eyebrow: '08 · WCAG concepts', title: 'WCAG principles considered during implementation', body: <WcagSection /> },
-  { id: 'cs-ba', toc: 'Before / after', eyebrow: '09 · Before and after', title: 'What changed in the interface', body: <BeforeAfterSection /> },
-  { id: 'cs-test', toc: 'Testing', eyebrow: '10 · Testing and validation', title: 'How the work is checked', body: <TestingSection /> },
-  { id: 'cs-play', toc: 'Playground', eyebrow: '11 · Interactive demonstration', title: 'Try the Accessibility Features', intro: 'Explore some of the accessibility concepts implemented in the UI. These controls change only the sample article, not the rest of this page. They work with a keyboard too: Tab to a group, arrow keys to change the option.', body: <Playground /> },
-  { id: 'cs-chal', toc: 'Challenges', eyebrow: '12 · Challenges', title: 'What made this tricky', body: <ChallengesSection /> },
-  { id: 'cs-res', toc: 'Results', eyebrow: '13 · Results and improvements', title: 'What the interface gained', body: <ResultsSection /> },
-  { id: 'cs-learn', toc: 'What I learned', eyebrow: '14 · What I learned', title: 'Takeaways', body: <LearnedSection /> },
+  { id: 'cs-approach', toc: 'How I achieved it', eyebrow: '02 · Approach', title: 'How I achieved it', body: <ApproachSection /> },
+  { id: 'cs-learn', toc: 'What I learned', eyebrow: '03 · Takeaways', title: 'What I learned', body: <LearnedSection /> },
+  { id: 'cs-play', toc: 'Playground', eyebrow: '04 · Playground', title: 'Try the Accessibility Features', intro: 'These controls change only the sample article, not the rest of this page. They work with a keyboard too: Tab to a group, arrow keys to change the option.', body: <Playground /> },
+  { id: 'cs-wcag', toc: 'WCAG', eyebrow: '05 · WCAG', title: 'WCAG principles considered during implementation', body: <WcagSection /> },
 ];
 const IDS = SECTIONS.map((s) => s.id);
 

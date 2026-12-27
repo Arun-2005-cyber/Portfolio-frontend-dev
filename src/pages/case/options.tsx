@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-/** Reading options shared by the feature demos and the playground. */
+/** Reading options used by the playground. */
 export type TextSize = 'a' | 'a1' | 'a2' | 'a3';
 export type LineHeight = 'small' | 'medium' | 'large';
 

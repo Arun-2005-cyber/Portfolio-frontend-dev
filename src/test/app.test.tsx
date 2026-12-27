@@ -189,28 +189,18 @@ describe('Pages', () => {
     expect(stage).toHaveAttribute('data-pg-theme', 'light');
   });
 
-  it('Case study: skip link demo moves focus to the sample content', async () => {
-    const user = userEvent.setup();
+  it('Case study: shows only the five main sections, without code samples', async () => {
     renderAt(CASE_PATH);
-    await user.click(await screen.findByRole('button', { name: 'Skip to main content' }));
-    expect(screen.getByRole('group', { name: 'Sample main content' })).toHaveFocus();
+    await screen.findByRole('heading', { level: 1, name: /accessibility-focused react ui/i });
+    const toc = screen.getByRole('navigation', { name: 'On this page' });
+    expect(within(toc).getAllByRole('button').map((b) => b.textContent)).toEqual(['Problem', 'How I achieved it', 'What I learned', 'Playground', 'WCAG']);
+    expect(document.querySelectorAll('pre, code')).toHaveLength(0);
   });
 
-  it('Case study: image demo falls back to the description', async () => {
+  it('Case study: selecting a WCAG feature shows its criterion', async () => {
     const user = userEvent.setup();
     renderAt(CASE_PATH);
-    expect(await screen.findByRole('img', { name: /sales bar chart/i })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Image missing' }));
-    expect(screen.queryByRole('img', { name: /sales bar chart/i })).not.toBeInTheDocument();
-    expect(document.querySelectorAll('.img-missing')[1]).toHaveTextContent(/sales bar chart/i);
-  });
-
-  it('Case study: menu demo exposes expanded and collapsed state', async () => {
-    const user = userEvent.setup();
-    renderAt(CASE_PATH);
-    const menu = await screen.findByRole('button', { name: 'Menu' });
-    expect(menu).toHaveAttribute('aria-expanded', 'false');
-    await user.click(menu);
-    expect(menu).toHaveAttribute('aria-expanded', 'true');
+    await user.click(await screen.findByRole('button', { name: /^Focus\s*2\.4\.7/ }));
+    expect(screen.getByRole('heading', { name: /2\.4\.7 Focus Visible/ })).toBeInTheDocument();
   });
 });
